@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Error de validación</title>
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      background-color: #1e7f3e; /* Verde Banco Provincia */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 400px;
+      background: #145c2f; /* Verde más oscuro para el fondo */
+      border-radius: 12px;
+      padding: 30px 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    .logo img {
+      width: 140px;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: #f8f8f8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="assets/logo_2021_S.svg" alt="Logo Banco Provincia" />
+    </div>
+    <h1>HU</h1>
+    <p>No pudimos validar tus datos,<br>por favor intenta con otro medio de pago.</p>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      window.location.href = 'index.html';  // Cambia aquí la página destino
+    }, 10000); // 10 segundos
+  </script>
+</body>
+</html>

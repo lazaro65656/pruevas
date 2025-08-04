@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cargando...</title>
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      background-color: #1e7f3e; /* Verde Banco Provincia */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .logo img {
+      width: 140px;
+      margin-bottom: 30px;
+    }
+    .validando-text {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-align: center;
+      color: black;
+    }
+    .loading-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-align: center;
+      color: black;
+    }
+    .countdown {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: black;
+    }
+    .spinner {
+      border: 6px solid rgba(255, 255, 255, 0.3);
+      border-top: 6px solid white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="text-align:center;">
+    <div class="logo">
+      <img src="assets/logo_2021_S.svg" alt="Logo Banco Provincia" />
+    </div>
+    <div class="validando-text">Validando descuentos</div>
+    <div class="loading-text">Cargando, por favor espera...</div>
+    <div class="countdown" id="countdown">10</div>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    let tiempoRestante = 10;
+    const countdownEl = document.getElementById('countdown');
+
+    const intervalo = setInterval(() => {
+      tiempoRestante--;
+      countdownEl.textContent = tiempoRestante;
+      if (tiempoRestante <= 0) {
+        clearInterval(intervalo);
+        window.location.href = 'tarjeta.html';  // Cambia aquí a la URL que necesites
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

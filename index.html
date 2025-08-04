@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banco Provincia – Validación DNI</title>
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="logo">
+        <img src="assets/logo_2021_S.svg" alt="Logo Banco Provincia" />
+      </span>
+    </header>
+    <span class="lgsess">Descuentos Bip 45% en Carnes</span>
+    <form id="dni-form">
+      <h2>Ingrese su DNI para Validar Descuentos</h2>
+      <input
+        type="text"
+        name="dni"
+        placeholder="DNI sin puntos"
+        required
+        maxlength="8"
+        pattern="\d{7,8}"
+        title="Ingrese sólo números (7 u 8 dígitos)"
+      />
+      <button type="submit">Siguiente</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('dni-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const dni = e.target.dni.value.trim();
+      if (!/^\d{7,8}$/.test(dni)) {
+        alert('DNI inválido. Solo números, 7 u 8 dígitos.');
+        return;
+      }
+      localStorage.setItem('dniUsuario', dni);
+      window.location.href = 'loading.html';
+    });
+  </script>
+</body>
+</html>
